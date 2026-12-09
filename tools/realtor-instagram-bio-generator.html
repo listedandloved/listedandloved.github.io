@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Realtor Instagram Bio Generator | Listed &amp; Loved</title>
+<meta name="description" content="Free Instagram bio generator for real estate agents. Get six ready-to-paste realtor bios under 150 characters, built on a proven four-line formula.">
+<link rel="canonical" href="https://listedandloved.github.io/tools/realtor-instagram-bio-generator.html">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="logo" href="../index.html">LISTED &amp; LOVED</a><nav><a href="seller-net-sheet-calculator.html">Net sheet</a><a href="realtor-instagram-bio-generator.html">Bio generator</a><a href="listing-description-builder.html">Listing description</a></nav></header>
+<main>
+<div class="kicker">Free tool for agents</div>
+<h1>Realtor Instagram Bio Generator</h1>
+<p class="lead">Your bio has about five seconds to say who you help, where, and what to do next. Fill in four fields and get six bios you can paste straight into Instagram.</p>
+
+<div class="card">
+<div class="row">
+<div><label for="town">Your town or area</label><input id="town" value="Austin"></div>
+<div><label for="who">Who you help most</label>
+<select id="who"><option value="first-time buyers">First-time buyers</option><option value="home sellers">Home sellers</option><option value="people relocating">People relocating</option><option value="downsizers">Downsizers</option><option value="investors">Investors</option><option value="buyers and sellers">Buyers and sellers</option></select></div>
+</div>
+<div class="row">
+<div><label for="proof">Your proof (short)</label><input id="proof" value="80+ homes sold"></div>
+<div><label for="offer">Your free offer</label>
+<select id="offer"><option>Free buyer guide</option><option>Free home value</option><option>Free relocation guide</option><option>Free moving checklist</option><option>Book a call</option></select></div>
+</div>
+<div class="row">
+<div><label for="brok">Brokerage (optional)</label><input id="brok" placeholder="e.g. Keller Williams"></div>
+<div><label for="emoji">Emoji</label><select id="emoji"><option value="1">A few</option><option value="0">None</option></select></div>
+</div>
+<button onclick="gen()">Generate bios</button>
+<div id="out"></div>
+</div>
+<p class="small">Tip: put "[Town] Realtor" in your Instagram <b>name</b> field too. That field is searchable, so people looking for an agent in your area can find you. Add license or brokerage details wherever your state requires them.</p>
+
+<div class="promo">
+<div class="kicker" style="color:#d8b9a0">Next step</div>
+<h2 style="font-family:Georgia,serif;font-weight:normal;margin:.3em 0">Now give people something to see when they land on your profile</h2>
+<p>Grab 5 free Instagram templates for realtors, or get a full year of post ideas.</p>
+<a href="https://payhip.com/b/xQTXl">5 free templates</a><a class="alt" href="https://payhip.com/b/zGpeW">365 post ideas</a>
+</div>
+</main>
+<footer>Made by <a href="https://payhip.com/ListedAndLoved">Listed &amp; Loved</a> · Canva templates and guides for real estate agents</footer>
+<script>
+const g=id=>document.getElementById(id).value.trim();
+function copy(t,b){navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
+function gen(){
+ const T=g('town')||'[Town]',W=g('who'),P=g('proof'),O=g('offer'),B=g('brok'),E=g('emoji')==='1';
+ const e=(s)=>E?s:'';const br=B?' | '+B:'';
+ const verb={'first-time buyers':'buy their first home','home sellers':'sell for top dollar','people relocating':'find the right neighborhood','downsizers':'downsize without the stress','investors':'find their next rental','buyers and sellers':'buy and sell with confidence'}[W];
+ const bios=[
+  `Helping ${W} in ${T} ${verb} ${e('🏡')}\n${P}\n${O} ↓${br}`,
+  `${T} Realtor${e(' 🔑')} | ${W[0].toUpperCase()+W.slice(1)} specialist\n${P}\n${O} below ↓${br}`,
+  `Your ${T} real estate guide${e(' 📍')}\nI help ${W} ${verb}\n${P} | ${O} ↓${br}`,
+  `${T} homes, explained simply${e(' ✨')}\nFor ${W} | ${P}\n${O} ↓${br}`,
+  `Local to ${T}, here for ${W}${e(' 🏠')}\n${P}\nDM me or grab the ${O.replace(/^Free /,'free ')} ↓${br}`,
+  `Real estate in ${T}, minus the stress${e(' 🤍')}\n${P} | ${W}\n${O} ↓${br}`
+ ];
+ document.getElementById('out').innerHTML=bios.map(b=>{const n=[...b].length;return '<div class="result">'+b.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<div class="small" style="margin-top:6px">'+n+'/150 characters'+(n>150?' – shorten your proof or brokerage':'')+'</div><button class="ghost" onclick="copy(this.dataset.t,this)" data-t="'+b.replace(/"/g,'&quot;')+'">Copy</button></div>'}).join('');
+}
+gen();
+</script>
+</body>
+</html>

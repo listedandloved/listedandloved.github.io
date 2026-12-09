@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Seller Net Sheet Calculator for Realtors | Listed &amp; Loved</title>
+<meta name="description" content="Free seller net sheet calculator for real estate agents. Estimate a home seller's net proceeds after mortgage payoff, commission, closing costs and concessions in seconds.">
+<link rel="canonical" href="https://listedandloved.github.io/tools/seller-net-sheet-calculator.html">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="logo" href="../index.html">LISTED &amp; LOVED</a><nav><a href="seller-net-sheet-calculator.html">Net sheet</a><a href="realtor-instagram-bio-generator.html">Bio generator</a><a href="listing-description-builder.html">Listing description</a></nav></header>
+<main>
+<div class="kicker">Free tool for agents</div>
+<h1>Seller Net Sheet Calculator</h1>
+<p class="lead">Estimate what your seller walks away with after the sale. Fill in what you know, leave the rest at zero, and screenshot the result for your listing appointment.</p>
+
+<div class="card">
+<div class="row">
+<div><label for="price">Expected sale price ($)</label><input id="price" type="number" value="400000" min="0"></div>
+<div><label for="payoff">Mortgage payoff ($)</label><input id="payoff" type="number" value="220000" min="0"></div>
+</div>
+<div class="row">
+<div><label for="comm">Total commission (%)</label><input id="comm" type="number" value="5" step="0.1" min="0"></div>
+<div><label for="cc">Seller closing costs (% of price)</label><input id="cc" type="number" value="1.5" step="0.1" min="0"></div>
+</div>
+<div class="row">
+<div><label for="conc">Seller concessions / credits ($)</label><input id="conc" type="number" value="0" min="0"></div>
+<div><label for="tax">Prorated property taxes owed ($)</label><input id="tax" type="number" value="0" min="0"></div>
+</div>
+<div class="row">
+<div><label for="repairs">Repairs / pre-sale prep ($)</label><input id="repairs" type="number" value="0" min="0"></div>
+<div><label for="other">Other costs, e.g. HOA, liens ($)</label><input id="other" type="number" value="0" min="0"></div>
+</div>
+<button onclick="calc()">Calculate net proceeds</button>
+<div id="out"></div>
+</div>
+
+<p class="small">This calculator gives an estimate only. Commission is negotiable and set between seller and brokerage. Closing costs, taxes and fees vary by state, county and contract. Always confirm figures with the title or escrow company before sharing them as final.</p>
+
+<div class="faq">
+<h3>What is a seller net sheet?</h3>
+<p>A seller net sheet is an estimate of how much money a home seller will receive at closing after the mortgage payoff, commissions, closing costs and other deductions. Agents usually bring one to a listing appointment so sellers can plan their next move.</p>
+<h3>Which costs are usually included?</h3>
+<p>Mortgage payoff, real estate commission, title and escrow fees, transfer taxes where they apply, prorated property taxes, HOA dues, agreed seller credits and any repairs paid by the seller.</p>
+<h3>How accurate is it?</h3>
+<p>It's as accurate as the numbers you enter. Use the payoff figure from the lender and the closing cost estimate from your title company for the closest result.</p>
+</div>
+
+<div class="promo">
+<div class="kicker" style="color:#d8b9a0">Win the listing</div>
+<h2 style="font-family:Georgia,serif;font-weight:normal;margin:.3em 0">Pair your net sheet with a polished listing presentation</h2>
+<p>Editable in free Canva. 16 pages, ready to brand.</p>
+<a href="https://payhip.com/b/eTSA8">Listing Presentation Template</a><a class="alt" href="https://payhip.com/b/xQTXl">5 free templates</a>
+</div>
+</main>
+<footer>Made by <a href="https://payhip.com/ListedAndLoved">Listed &amp; Loved</a> · Canva templates and guides for real estate agents · <a href="https://payhip.com/b/zGpeW">The Realtor's Social Media Playbook</a></footer>
+<script>
+const v=id=>parseFloat(document.getElementById(id).value)||0;
+const $=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function calc(){
+ const p=v('price'),commission=p*v('comm')/100,closing=p*v('cc')/100;
+ const items=[['Mortgage payoff',v('payoff')],['Commission',commission],['Closing costs',closing],['Seller concessions',v('conc')],['Prorated taxes',v('tax')],['Repairs / prep',v('repairs')],['Other costs',v('other')]];
+ const total=items.reduce((s,i)=>s+i[1],0),net=p-total;
+ document.getElementById('out').innerHTML='<div class="result"><div class="small">Estimated net proceeds</div><div class="big">'+$(net)+'</div><table><tr><td>Sale price</td><td>'+$(p)+'</td></tr>'+items.map(i=>'<tr><td>− '+i[0]+'</td><td>'+$(i[1])+'</td></tr>').join('')+'<tr><td><b>Estimated net</b></td><td><b>'+$(net)+'</b></td></tr></table></div>'+(net<0?'<div class="warn">The estimate is negative. Double-check the payoff and costs, and talk to the seller about options early.</div>':'');
+}
+calc();
+</script>
+</body>
+</html>

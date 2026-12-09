@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Listing Description Builder + Fair Housing Word Check | Listed &amp; Loved</title>
+<meta name="description" content="Free real estate listing description generator. Enter the home's details, pick a style, and get three MLS-ready descriptions plus a Fair Housing word check.">
+<link rel="canonical" href="https://listedandloved.github.io/tools/listing-description-builder.html">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="logo" href="../index.html">LISTED &amp; LOVED</a><nav><a href="seller-net-sheet-calculator.html">Net sheet</a><a href="realtor-instagram-bio-generator.html">Bio generator</a><a href="listing-description-builder.html">Listing description</a></nav></header>
+<main>
+<div class="kicker">Free tool for agents</div>
+<h1>Listing Description Builder</h1>
+<p class="lead">Turn the facts of a home into three listing descriptions in different styles. Then run the built-in word check to catch phrases that can cause Fair Housing trouble.</p>
+
+<div class="card">
+<div class="row">
+<div><label for="type">Property type</label><select id="type"><option>home</option><option>townhome</option><option>condo</option><option>cottage</option><option>ranch-style home</option><option>craftsman home</option></select></div>
+<div><label for="area">Neighborhood / town</label><input id="area" value="Maple Park"></div>
+</div>
+<div class="row">
+<div><label for="beds">Bedrooms</label><input id="beds" type="number" value="3" min="0"></div>
+<div><label for="baths">Bathrooms</label><input id="baths" type="number" value="2" step="0.5" min="0"></div>
+<div><label for="sqft">Square feet</label><input id="sqft" type="number" value="1850" min="0"></div>
+</div>
+<label>Features (pick any)</label>
+<div class="chk" id="feats">
+<label><input type="checkbox" value="an updated kitchen" checked>Updated kitchen</label>
+<label><input type="checkbox" value="hardwood floors" checked>Hardwood floors</label>
+<label><input type="checkbox" value="a fenced backyard" checked>Fenced backyard</label>
+<label><input type="checkbox" value="a new roof">New roof</label>
+<label><input type="checkbox" value="a primary suite with a walk-in closet">Primary suite</label>
+<label><input type="checkbox" value="a two-car garage">2-car garage</label>
+<label><input type="checkbox" value="a covered patio">Covered patio</label>
+<label><input type="checkbox" value="a home office">Home office</label>
+<label><input type="checkbox" value="a finished basement">Finished basement</label>
+<label><input type="checkbox" value="energy-efficient windows">New windows</label>
+<label><input type="checkbox" value="a fireplace">Fireplace</label>
+<label><input type="checkbox" value="mature trees">Mature trees</label>
+</div>
+<label for="near">Nearby (optional, places not people)</label><input id="near" value="parks, coffee shops and the downtown trail">
+<label for="extra">Your own notes (optional)</label><textarea id="extra" rows="2" placeholder="Anything special about the home"></textarea>
+<button onclick="gen()">Write descriptions</button>
+<div id="out"></div>
+</div>
+
+<div class="card">
+<h2 style="font-family:Georgia,serif;font-weight:normal;margin-top:0">Fair Housing word check</h2>
+<p class="small">Paste any listing text. The checker flags common words and phrases that describe people instead of the property. It's a helper, not legal advice: always follow federal, state and MLS rules and ask your broker if unsure.</p>
+<textarea id="chk" rows="5" placeholder="Paste a description here"></textarea>
+<button onclick="check(document.getElementById('chk').value,'chkout')">Check wording</button>
+<div id="chkout"></div>
+</div>
+
+<div class="promo">
+<div class="kicker" style="color:#d8b9a0">Market it beautifully</div>
+<h2 style="font-family:Georgia,serif;font-weight:normal;margin:.3em 0">Put your description on a flyer in minutes</h2>
+<p>10 listing flyers for Canva: coming soon, just listed, open house and just sold.</p>
+<a href="https://payhip.com/b/JGRIb">Listing Flyer Templates</a><a class="alt" href="https://payhip.com/b/xQTXl">5 free templates</a>
+</div>
+</main>
+<footer>Made by <a href="https://payhip.com/ListedAndLoved">Listed &amp; Loved</a> · Canva templates and guides for real estate agents</footer>
+<script>
+const g=id=>document.getElementById(id).value.trim();
+const FLAGS=[['perfect for families','describes the buyer (familial status)'],['family-friendly','describes the buyer (familial status)'],['family friendly','describes the buyer (familial status)'],['ideal for families','describes the buyer (familial status)'],['great for kids','describes the buyer (familial status)'],['no children','excludes a protected class'],['adults only','excludes a protected class (unless legally qualified senior housing)'],['singles','describes the buyer'],['bachelor pad','describes the buyer'],['empty nesters','describes the buyer'],['young professionals','describes the buyer (age)'],['mature couple','describes the buyer (age)'],['perfect for retirees','describes the buyer'],['safe neighborhood','vague safety claim that can imply who lives there'],['exclusive neighborhood','can imply exclusion'],['walking distance to church','religion – name the place neutrally or skip it'],['christian','religion'],['handicap','outdated term – describe accessibility features instead'],['able-bodied','disability'],['master bedroom','many MLSs now prefer "primary bedroom"'],['master suite','many MLSs now prefer "primary suite"'],['ethnic','national origin / race'],['integrated','can refer to race'],['traditional neighborhood','can be read as coded language'],['his and hers','describes the buyer'],['man cave','describes the buyer (sex) – try "bonus room"']];
+function check(t,outId){const l=t.toLowerCase();const hits=FLAGS.filter(f=>l.includes(f[0]));document.getElementById(outId).innerHTML=hits.length?'<div class="warn"><b>Review these:</b><br>'+hits.map(h=>'"'+h[0]+'" – '+h[1]).join('<br>')+'</div>':'<div class="ok">No flagged phrases found. Still describe the property, never the people.</div>';}
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function copy(t,b){navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
+function gen(){
+ const T=g('type'),A=g('area')||'[Neighborhood]',Bd=g('beds'),Ba=g('baths'),S=g('sqft'),N=g('near'),X=g('extra');
+ const F=[...document.querySelectorAll('#feats input:checked')].map(i=>i.value);
+ const f1=F[0]||'thoughtful updates',rest=F.slice(1);
+ const sq=S?Number(S).toLocaleString('en-US')+' square feet':'';
+ const d=[
+ `Welcome to this ${Bd}-bedroom, ${Ba}-bath ${T} in ${A}${sq?', offering '+sq+' of living space':''}. The heart of the home is ${f1}${rest.length?', and you’ll also find '+list(rest):''}. ${N?'Close to '+N+'. ':''}${X?X+' ':''}Schedule your showing today.`,
+ `${A} ${T} | ${Bd} bed · ${Ba} bath${sq?' · '+sq:''}\n\nHighlights:\n${F.map(x=>'• '+x[0].toUpperCase()+x.slice(1)).join('\n')}${N?'\n• Near '+N:''}\n\n${X?X+'\n\n':''}Clean, updated and ready for its next owner.`,
+ `Some homes simply feel right the moment you walk in. This ${T} in ${A} pairs ${f1} with ${rest.length?list(rest):'easy, comfortable living'}${sq?' across '+sq:''}. ${Bd} bedrooms and ${Ba} baths give everyone room to spread out${N?', and '+N+' are just minutes away':''}. ${X?X+' ':''}Come see it in person.`
+ ];
+ const names=['Warm & classic','Clean & scannable','Story-style'];
+ document.getElementById('out').innerHTML=d.map((t,i)=>'<div class="result"><div class="kicker">'+names[i]+'</div>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<br><button class="ghost" data-t="'+t.replace(/"/g,'&quot;')+'" onclick="copy(this.dataset.t,this)">Copy</button></div>').join('');
+ check(d.join(' ')+' '+X,'chkout');
+}
+gen();
+</script>
+</body>
+</html>
