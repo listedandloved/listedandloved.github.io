@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Home Affordability Calculator: How Much House Can I Afford? | Listed &amp; Loved</title>
+<meta name="description" content="Free home affordability calculator: estimate how much house you can afford from income, monthly debts, down payment, interest rate, taxes and insurance.">
+<link rel="canonical" href="https://listedandloved.github.io/tools/home-affordability-calculator.html">
+<link rel="icon" href="../logo.png">
+<meta property="og:title" content="Free Home Affordability Calculator: How Much House Can I Afford?">
+<meta property="og:description" content="Free home affordability calculator: estimate how much house you can afford from income, monthly debts, down payment, interest rate, taxes and insurance.">
+<meta property="og:image" content="https://listedandloved.github.io/pins/tool-home-affordability-calculator.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Home Affordability Calculator","url":"https://listedandloved.github.io/tools/home-affordability-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="logo" href="../index.html">LISTED &amp; LOVED</a><nav><a href="../free/">Free</a><a href="../guides/">Guides</a><a href="../index.html#tools">All tools</a></nav></header>
+<main>
+<div class="kicker">Free tool for agents</div>
+<h1>Home Affordability Calculator</h1>
+<p class="lead">How much house can a buyer afford? Enter income, debts and down payment to estimate a comfortable price range, using common debt-to-income guidelines.</p>
+<div class="card">
+<div class="row"><div><label for="income">Gross annual household income ($)</label><input id="income" type="number" value="110000" step="1" min="0"></div><div><label for="debts">Other monthly debt payments ($)</label><input id="debts" type="number" value="450" step="1" min="0"></div></div><div class="row"><div><label for="down">Down payment saved ($)</label><input id="down" type="number" value="40000" step="1" min="0"></div><div><label for="rate">Interest rate (%)</label><input id="rate" type="number" value="6.5" step="0.05" min="0"></div></div><div class="row"><div><label for="years">Loan term (years)</label><input id="years" type="number" value="30" step="1" min="0"></div><div><label for="dti">Max total debt-to-income (%)</label><input id="dti" type="number" value="36" step="1" min="0"></div></div><div class="row"><div><label for="taxr">Property tax (% of price per year)</label><input id="taxr" type="number" value="1.1" step="0.05" min="0"></div><div><label for="ins">Home insurance ($ per year)</label><input id="ins" type="number" value="1800" step="1" min="0"></div></div><div class="row"><div><label for="hoa">HOA ($ per month)</label><input id="hoa" type="number" value="0" step="1" min="0"></div><div><label for="pmi">Mortgage insurance (% of loan per year)</label><input id="pmi" type="number" value="0.5" step="0.05" min="0"></div></div>
+<div id="out"></div>
+<button class="ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').innerText)">Copy result</button>
+</div>
+<p class="small">Estimate only, not a loan offer or financial advice. Lenders&#x27; limits, rates, taxes and insurance vary by borrower, location and loan program. Talk to a licensed loan officer for a pre-approval.</p>
+<div class="faq"><h3>How much house can I afford?</h3><p>A common guideline is to keep total monthly debt payments, including the new housing payment, at or below about 36% of gross monthly income. Some loan programs allow more. This calculator finds the highest price whose full payment fits that limit.</p><h3>What is debt-to-income ratio (DTI)?</h3><p>DTI is your total monthly debt payments divided by your gross monthly income. Lenders use it to judge how much payment you can handle. Car loans, student loans, credit cards and the new mortgage all count.</p><h3>Does this replace a pre-approval?</h3><p>No. It&#x27;s a quick estimate for planning conversations. A lender&#x27;s pre-approval looks at credit, income documents, assets and the specific loan program.</p></div>
+<div class="promo"><div class="kicker" style="color:#d8b9a0">For buyer consultations</div><h2 style="font-family:Georgia,serif;font-weight:normal;margin:.3em 0">Walk buyers through every step</h2><p>A 16-page home buyer guide with a budget worksheet, editable in free Canva.</p><a href="https://payhip.com/b/WJt6r">Home Buyer Guide Template</a><a class="alt" href="../free/">Free downloads</a></div>
+</main>
+<div style="max-width:860px;margin:10px auto 30px;padding:18px 22px;background:#F3EDE4;border:1px solid #e2d6c8;border-radius:12px"><strong>Free printable:</strong> the 2027 Real Estate Marketing Calendar (15 pages of monthly themes and post ideas). <a href="https://payhip.com/b/pJwXV" style="color:#9C6B4E;font-weight:600">Download it free →</a></div>
+<footer>© 2026 Listed &amp; Loved · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../free/">Free downloads</a> · <a href="../guides/">Guides</a> · <a href="https://payhip.com/ListedAndLoved">Shop</a></footer>
+<script>
+const v=id=>parseFloat(document.getElementById(id).value)||0;
+const $=(n,d=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:d,minimumFractionDigits:d});
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));
+function calc(){
+ const inc=v('income')/12, maxHousing=Math.max(0, inc*v('dti')/100 - v('debts')), r=v('rate')/100/12, n=v('years')*12, dp=v('down');
+ const pay=P=>{const loan=Math.max(0,P-dp); const pi=n?(r?loan*r/(1-Math.pow(1+r,-n)):loan/n):0; const pmi=(P>0&&dp/P<0.2)?loan*v('pmi')/100/12:0;
+   return {pi, tax:P*v('taxr')/100/12, ins:v('ins')/12, hoa:v('hoa'), pmi, loan}; };
+ const tot=o=>o.pi+o.tax+o.ins+o.hoa+o.pmi;
+ let lo=0, hi=5e7; for(let i=0;i<80;i++){const m=(lo+hi)/2; if(tot(pay(m))<=maxHousing) lo=m; else hi=m;}
+ const P=Math.max(lo,0), o=pay(P), dtiFront=inc?tot(o)/inc*100:0;
+ document.getElementById('out').innerHTML='<div class="result"><div class="small">Estimated maximum home price</div><div class="big">'+$(Math.floor(P/1000)*1000)+'</div><table>'+
+ [['Monthly housing budget',maxHousing],['Principal & interest',o.pi],['Property tax',o.tax],['Home insurance',o.ins],['HOA',o.hoa],['Mortgage insurance',o.pmi],['Loan amount',o.loan],['Down payment',dp]].map(r=>'<tr><td>'+r[0]+'</td><td>'+$(r[1])+'</td></tr>').join('')+
+ '</table><div class="small" style="margin-top:8px">Housing payment ≈ '+dtiFront.toFixed(1)+'% of gross monthly income. A more comfortable target: '+$(Math.floor(P*0.85/1000)*1000)+'.</div></div>';
+}
+calc();
+</script>
+</body>
+</html>
