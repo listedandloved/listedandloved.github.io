@@ -1,7 +1,0 @@
-<!DOCTYPE html><html><body><p id="s">loading…</p><script>
-const f=new URLSearchParams(location.search).get('f')||'w.mp4';
-fetch(f).then(r=>r.arrayBuffer()).then(b=>{
- const send=()=>{ const t=window.opener||(window.parent!==window?window.parent:null); if(t){ t.postMessage({llfile:f,buf:b},'*'); document.getElementById('s').textContent='sent '+b.byteLength; } };
- send(); setTimeout(send,1500); setTimeout(send,4000);
-});
-</script></body></html>
