@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Real Estate Commission Calculator for Agents (Take-Home Pay) | Listed &amp; Loved</title>
+<meta name="description" content="Free real estate commission calculator: estimate your side of the commission, brokerage split, fees and take-home pay on any sale price.">
+<link rel="canonical" href="https://listedandloved.github.io/tools/real-estate-commission-calculator.html">
+<link rel="icon" href="../logo.png">
+<meta property="og:title" content="Free Real Estate Commission Calculator for Agents (Take-Home Pay)">
+<meta property="og:description" content="Free real estate commission calculator: estimate your side of the commission, brokerage split, fees and take-home pay on any sale price.">
+<meta property="og:image" content="https://listedandloved.github.io/pins/tool-real-estate-commission-calculator.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Real Estate Commission Calculator","url":"https://listedandloved.github.io/tools/real-estate-commission-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="logo" href="../index.html">LISTED &amp; LOVED</a><nav><a href="../free/">Free</a><a href="../guides/">Guides</a><a href="../index.html#tools">All tools</a></nav></header>
+<main>
+<div class="kicker">Free tool for agents</div>
+<h1>Real Estate Commission Calculator</h1>
+<p class="lead">See what you actually take home from a sale: your side of the commission, your brokerage split and any fees.</p>
+<div class="card">
+<div class="row"><div><label for="price">Sale price ($)</label><input id="price" type="number" value="450000" step="1" min="0"></div><div><label for="rate">Your side's commission rate (%)</label><input id="rate" type="number" value="2.5" step="0.05" min="0"></div></div><div class="row"><div><label for="split">Your share after brokerage split (%)</label><input id="split" type="number" value="70" step="1" min="0"></div><div><label for="fees">Flat fees per deal (transaction, franchise) ($)</label><input id="fees" type="number" value="395" step="1" min="0"></div></div><div class="row"><div><label for="referral">Referral fee paid out (%)</label><input id="referral" type="number" value="0" step="1" min="0"></div><div><label for="taxpct">Set aside for taxes (%)</label><input id="taxpct" type="number" value="25" step="1" min="0"></div></div>
+<div id="out"></div>
+<button class="ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').innerText)">Copy result</button>
+</div>
+<p class="small">Estimate only, not tax or financial advice. Commission rates are negotiable and set by agreement. Splits, caps and fees depend on your brokerage agreement.</p>
+<div class="faq"><h3>How is real estate commission calculated?</h3><p>Multiply the sale price by your side&#x27;s commission rate to get the gross commission. Then subtract any referral fee, your brokerage&#x27;s share under your split, and flat fees to see what you earn before taxes.</p><h3>Is commission a fixed percentage?</h3><p>No. Commission is negotiable and agreed between the client and the brokerage. Use the rate in your own agreement.</p><h3>Why set money aside for taxes?</h3><p>Most agents are independent contractors, so taxes aren&#x27;t withheld. Many set aside a share of every check; ask a tax professional what fits your situation.</p></div>
+<div class="promo"><div class="kicker" style="color:#d8b9a0">Grow your pipeline</div><h2 style="font-family:Georgia,serif;font-weight:normal;margin:.3em 0">Look polished at every listing appointment</h2><p>A 16-page listing presentation, editable in free Canva.</p><a href="https://payhip.com/b/eTSA8">Listing Presentation Template</a><a class="alt" href="../free/">Free downloads</a></div>
+</main>
+<div style="max-width:860px;margin:10px auto 30px;padding:18px 22px;background:#F3EDE4;border:1px solid #e2d6c8;border-radius:12px"><strong>Free printable:</strong> the listing appointment checklist (seller questions, what to bring, follow-up). <a href="https://payhip.com/b/3NtM2" style="color:#9C6B4E;font-weight:600">Download it free →</a></div>
+<footer>© 2026 Listed &amp; Loved · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../free/">Free downloads</a> · <a href="../guides/">Guides</a> · <a href="https://payhip.com/ListedAndLoved">Shop</a></footer>
+<script>
+const v=id=>parseFloat(document.getElementById(id).value)||0;
+const $=(n,d=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:d,minimumFractionDigits:d});
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));
+function calc(){
+ const gross=v('price')*v('rate')/100, ref=gross*v('referral')/100, afterRef=gross-ref, agent=afterRef*v('split')/100, broker=afterRef-agent, net=Math.max(0,agent-v('fees')), tax=net*v('taxpct')/100;
+ document.getElementById('out').innerHTML='<div class="result"><div class="small">Estimated take-home after taxes set aside</div><div class="big">'+$(net-tax)+'</div><table>'+
+ [['Gross commission (your side)',gross],['− Referral fee',ref],['− Brokerage share',broker],['− Flat fees',v('fees')],['= Your commission before tax',net],['− Set aside for taxes',tax],['= Take-home',net-tax]].map(r=>'<tr><td>'+r[0]+'</td><td>'+$(r[1])+'</td></tr>').join('')+'</table></div>';
+}
+calc();
+</script>
+</body>
+</html>

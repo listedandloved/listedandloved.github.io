@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Buyer Closing Cost &amp; Cash to Close Calculator | Listed &amp; Loved</title>
+<meta name="description" content="Free buyer closing cost calculator for agents and home buyers: estimate down payment, closing costs, prepaids and total cash needed to close.">
+<link rel="canonical" href="https://listedandloved.github.io/tools/buyer-closing-cost-calculator.html">
+<link rel="icon" href="../logo.png">
+<meta property="og:title" content="Free Buyer Closing Cost &amp; Cash to Close Calculator">
+<meta property="og:description" content="Free buyer closing cost calculator for agents and home buyers: estimate down payment, closing costs, prepaids and total cash needed to close.">
+<meta property="og:image" content="https://listedandloved.github.io/pins/tool-buyer-closing-cost-calculator.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Buyer Closing Cost & Cash to Close Calculator","url":"https://listedandloved.github.io/tools/buyer-closing-cost-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="logo" href="../index.html">LISTED &amp; LOVED</a><nav><a href="../free/">Free</a><a href="../guides/">Guides</a><a href="../index.html#tools">All tools</a></nav></header>
+<main>
+<div class="kicker">Free tool for agents</div>
+<h1>Buyer Closing Cost &amp; Cash to Close Calculator</h1>
+<p class="lead">Help buyers see the full picture before they write an offer: down payment, closing costs, prepaid items and total cash to close.</p>
+<div class="card">
+<div class="row"><div><label for="price">Purchase price ($)</label><input id="price" type="number" value="400000" step="1" min="0"></div><div><label for="down">Down payment (%)</label><input id="down" type="number" value="10" step="0.5" min="0"></div></div><div class="row"><div><label for="lender">Lender fees (% of loan)</label><input id="lender" type="number" value="1" step="0.1" min="0"></div><div><label for="title">Title, escrow & recording ($)</label><input id="title" type="number" value="2500" step="1" min="0"></div></div><div class="row"><div><label for="prepaid">Prepaid taxes, insurance & interest ($)</label><input id="prepaid" type="number" value="3000" step="1" min="0"></div><div><label for="inspect">Inspection, appraisal & other ($)</label><input id="inspect" type="number" value="1200" step="1" min="0"></div></div><div class="row"><div><label for="credits">Seller credits ($)</label><input id="credits" type="number" value="0" step="1" min="0"></div><div><label for="emd">Earnest money already paid ($)</label><input id="emd" type="number" value="5000" step="1" min="0"></div></div>
+<div id="out"></div>
+<button class="ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').innerText)">Copy result</button>
+</div>
+<p class="small">Estimate only, not financial advice. Actual costs depend on the lender, loan program, location and contract. Always rely on the official Loan Estimate and Closing Disclosure. Remind buyers to verify wiring instructions by phone.</p>
+<div class="faq"><h3>How much are closing costs for buyers?</h3><p>Buyer closing costs often fall somewhere around 2–5% of the purchase price, but they vary a lot by state, lender and loan type. The Loan Estimate from the lender is the best source.</p><h3>What&#x27;s the difference between closing costs and cash to close?</h3><p>Closing costs are the fees for the loan and the transaction. Cash to close also includes the down payment and prepaid items, minus credits and money already paid, such as earnest money.</p><h3>Can the seller pay closing costs?</h3><p>Sometimes. Seller credits can cover part of the buyer&#x27;s costs if they&#x27;re negotiated in the contract and allowed by the loan program.</p></div>
+<div class="promo"><div class="kicker" style="color:#d8b9a0">For buyer consultations</div><h2 style="font-family:Georgia,serif;font-weight:normal;margin:.3em 0">Give buyers a guide they'll keep</h2><p>A 16-page home buyer guide, editable in free Canva.</p><a href="https://payhip.com/b/WJt6r">Home Buyer Guide Template</a><a class="alt" href="../free/">Free downloads</a></div>
+</main>
+<div style="max-width:860px;margin:10px auto 30px;padding:18px 22px;background:#F3EDE4;border:1px solid #e2d6c8;border-radius:12px"><strong>Free printable:</strong> the 2027 Real Estate Marketing Calendar (15 pages of monthly themes and post ideas). <a href="https://payhip.com/b/pJwXV" style="color:#9C6B4E;font-weight:600">Download it free →</a></div>
+<footer>© 2026 Listed &amp; Loved · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../free/">Free downloads</a> · <a href="../guides/">Guides</a> · <a href="https://payhip.com/ListedAndLoved">Shop</a></footer>
+<script>
+const v=id=>parseFloat(document.getElementById(id).value)||0;
+const $=(n,d=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:d,minimumFractionDigits:d});
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));
+function calc(){
+ const p=v('price'), dp=p*v('down')/100, loan=p-dp, lender=loan*v('lender')/100, cc=lender+v('title')+v('inspect'), total=dp+cc+v('prepaid')-v('credits'), due=total-v('emd');
+ document.getElementById('out').innerHTML='<div class="result"><div class="small">Estimated cash to close</div><div class="big">'+$(due)+'</div><table>'+
+ [['Down payment',dp],['Loan amount',loan],['Lender fees',lender],['Title, escrow & recording',v('title')],['Inspection, appraisal & other',v('inspect')],['Prepaid items',v('prepaid')],['− Seller credits',v('credits')],['Total funds needed',total],['− Earnest money already paid',v('emd')],['= Due at closing',due]].map(r=>'<tr><td>'+r[0]+'</td><td>'+$(r[1])+'</td></tr>').join('')+
+ '</table><div class="small" style="margin-top:8px">Closing costs ≈ '+(p?((cc+v('prepaid'))/p*100).toFixed(1):0)+'% of the price</div></div>';
+}
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Mortgage Payment Calculator (PITI + HOA) for Realtors &amp; Loan Officers | Listed &amp; Loved</title>
+<meta name="description" content="Free mortgage payment calculator: estimate monthly principal and interest, property taxes, insurance, HOA and mortgage insurance for any home price.">
+<link rel="canonical" href="https://listedandloved.github.io/tools/mortgage-payment-calculator.html">
+<link rel="icon" href="../logo.png">
+<meta property="og:title" content="Free Mortgage Payment Calculator (PITI + HOA) for Realtors &amp; Loan Officers">
+<meta property="og:description" content="Free mortgage payment calculator: estimate monthly principal and interest, property taxes, insurance, HOA and mortgage insurance for any home price.">
+<meta property="og:image" content="https://listedandloved.github.io/pins/tool-mortgage-payment-calculator.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Payment Calculator (PITI)","url":"https://listedandloved.github.io/tools/mortgage-payment-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="logo" href="../index.html">LISTED &amp; LOVED</a><nav><a href="../free/">Free</a><a href="../guides/">Guides</a><a href="../index.html#tools">All tools</a></nav></header>
+<main>
+<div class="kicker">Free tool for agents</div>
+<h1>Mortgage Payment Calculator (PITI)</h1>
+<p class="lead">Estimate the full monthly payment for a home: principal and interest, property taxes, insurance, HOA and mortgage insurance.</p>
+<div class="card">
+<div class="row"><div><label for="price">Home price ($)</label><input id="price" type="number" value="400000" step="1" min="0"></div><div><label for="down">Down payment (%)</label><input id="down" type="number" value="10" step="0.5" min="0"></div></div><div class="row"><div><label for="rate">Interest rate (%)</label><input id="rate" type="number" value="6.5" step="0.05" min="0"></div><div><label for="years">Loan term (years)</label><input id="years" type="number" value="30" step="1" min="0"></div></div><div class="row"><div><label for="taxr">Property tax (% of price per year)</label><input id="taxr" type="number" value="1.1" step="0.05" min="0"></div><div><label for="ins">Home insurance ($ per year)</label><input id="ins" type="number" value="1800" step="1" min="0"></div></div><div class="row"><div><label for="hoa">HOA ($ per month)</label><input id="hoa" type="number" value="0" step="1" min="0"></div><div><label for="pmi">Mortgage insurance (% of loan per year)</label><input id="pmi" type="number" value="0.5" step="0.05" min="0"></div></div>
+<div id="out"></div>
+<button class="ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('out').innerText)">Copy result</button>
+</div>
+<p class="small">Estimate only, not a loan offer or financial advice. Rates, taxes, insurance and mortgage insurance vary by borrower, location and loan program. The lender&#x27;s Loan Estimate is the official figure.</p>
+<div class="faq"><h3>What is PITI?</h3><p>PITI stands for principal, interest, taxes and insurance, the four main parts of a monthly mortgage payment. HOA dues and mortgage insurance are often added on top.</p><h3>When do you pay mortgage insurance?</h3><p>On many conventional loans, mortgage insurance applies when the down payment is under 20%. Government-backed loans have their own rules. The rate here is only an estimate.</p><h3>Can I share this with clients?</h3><p>Yes. It&#x27;s free to use. Remind clients that the lender&#x27;s Loan Estimate is the official figure, and loan officers should follow their compliance rules when sharing payment examples.</p></div>
+<div class="promo"><div class="kicker" style="color:#d8b9a0">For loan officers</div><h2 style="font-family:Georgia,serif;font-weight:normal;margin:.3em 0">Give every borrower a clear roadmap</h2><p>A 16-page mortgage process guide, editable in free Canva and great for co-branding.</p><a href="https://payhip.com/b/EC7S1">Mortgage Process Guide</a><a class="alt" href="../free/">Free downloads</a></div>
+</main>
+<div style="max-width:860px;margin:10px auto 30px;padding:18px 22px;background:#F3EDE4;border:1px solid #e2d6c8;border-radius:12px"><strong>Free printable:</strong> the 2027 Real Estate Marketing Calendar (15 pages of monthly themes and post ideas). <a href="https://payhip.com/b/pJwXV" style="color:#9C6B4E;font-weight:600">Download it free →</a></div>
+<footer>© 2026 Listed &amp; Loved · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a> · <a href="../free/">Free downloads</a> · <a href="../guides/">Guides</a> · <a href="https://payhip.com/ListedAndLoved">Shop</a></footer>
+<script>
+const v=id=>parseFloat(document.getElementById(id).value)||0;
+const $=(n,d=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:d,minimumFractionDigits:d});
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));
+function calc(){
+ const p=v('price'), dp=p*v('down')/100, loan=p-dp, r=v('rate')/100/12, n=v('years')*12;
+ const pi = n? (r? loan*r/(1-Math.pow(1+r,-n)) : loan/n) : 0;
+ const tax=p*v('taxr')/100/12, ins=v('ins')/12, hoa=v('hoa'), pmi = v('down')<20 ? loan*v('pmi')/100/12 : 0, total=pi+tax+ins+hoa+pmi;
+ document.getElementById('out').innerHTML='<div class="result"><div class="small">Estimated monthly payment</div><div class="big">'+$(total)+'</div><table>'+
+ [['Principal & interest',pi],['Property tax',tax],['Home insurance',ins],['HOA',hoa],['Mortgage insurance'+(v('down')>=20?' (none at 20%+ down)':''),pmi]].map(r=>'<tr><td>'+r[0]+'</td><td>'+$(r[1])+'</td></tr>').join('')+
+ '<tr><td>Loan amount</td><td>'+$(loan)+'</td></tr><tr><td>Down payment</td><td>'+$(dp)+'</td></tr></table></div>';
+}
+calc();
+</script>
+</body>
+</html>
