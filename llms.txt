@@ -4,7 +4,7 @@
 
 Key facts:
 - Audience: real estate agents, teams, brokers and loan officers in the United States.
-- Free resources: 8 browser-based tools (no sign-up), printable PDFs and 14 practical guides.
+- Free resources: 8 browser-based tools (no sign-up), printable PDFs and 16 practical guides.
 - Store: https://payhip.com/ListedAndLoved (instant digital download).
 - Contact: thevibeteesstudio@gmail.com
 
@@ -33,6 +33,9 @@ Key facts:
 - [Realtor Closing Gift Ideas That Clients Actually Remember](https://listedandloved.github.io/guides/realtor-closing-gift-ideas.html): Thoughtful closing gift ideas for real estate agents at every budget, plus how to turn closing day into reviews and referrals.
 - [Realtor Instagram Bio Examples (Copy, Paste, Edit) + a Simple Formula](https://listedandloved.github.io/guides/realtor-instagram-bio-examples.html): 20 real estate agent Instagram bio examples for buyers' agents, listing agents, luxury, new agents, teams and loan officers, plus a 4-line formula and a free bio generator.
 - [50 Instagram Post Ideas for Real Estate Agents (That Actually Bring Leads)](https://listedandloved.github.io/guides/realtor-instagram-post-ideas.html): 50 practical Instagram post ideas for realtors, sorted by listings, buyers, sellers, local content and personal brand, plus a simple weekly posting plan.
+
+- [Fair Housing Words to Avoid in Real Estate Ads](https://listedandloved.github.io/guides/fair-housing-words-to-avoid-in-real-estate-ads.html): Words and phrases to avoid in listings, flyers and AI drafts, with safer alternatives.
+- [50 Real Estate Marketing Ideas for 2027](https://listedandloved.github.io/guides/real-estate-marketing-ideas.html): Free and low-cost marketing ideas for agents, sorted by goal.
 
 ## Products (Canva templates, PDFs and AI prompts)
 - [AI Prompt Pack for Realtors: 75 ChatGPT, Claude & Gemini Prompts](https://listedandloved.github.io/templates/ai-prompt-pack-for-realtors.html): 75 copy-and-paste AI prompts for real estate agents: listings, social media, buyers, sellers, follow-up, open houses and video scripts. Fair Housing guardrails built in. Works with ChatGPT, Claude and Gemini.
