@@ -4,7 +4,7 @@
 
 Key facts:
 - Audience: real estate agents, teams, brokers and loan officers in the United States.
-- Free resources: 8 browser-based tools (no sign-up), printable PDFs and 18 practical guides.
+- Free resources: 11 browser-based tools (no sign-up), printable PDFs and 18 practical guides.
 - Store: https://payhip.com/ListedAndLoved (instant digital download).
 - Contact: thevibeteesstudio@gmail.com
 
@@ -12,6 +12,9 @@ Key facts:
 - Free tools hub: https://listedandloved.github.io/tools/
 
 ## Free tools
+- [Free Real Estate Caption Generator](https://listedandloved.github.io/tools/real-estate-caption-generator.html): Instagram/Facebook captions for just listed, coming soon, open house, price improved, under contract, just sold, market updates and tips, in four tones with hashtags.
+- [Free Real Estate Hashtag Generator](https://listedandloved.github.io/tools/real-estate-hashtag-generator.html): local, niche and post-type hashtags for realtors and loan officers.
+- [What Should I Post Today? Realtor Post Idea Generator](https://listedandloved.github.io/tools/realtor-post-idea-generator.html): a seasonal social media post idea for each day with a suggested format.
 - [Free Buyer Closing Cost & Cash to Close Calculator](https://listedandloved.github.io/tools/buyer-closing-cost-calculator.html): Free buyer closing cost calculator for agents and home buyers: estimate down payment, closing costs, prepaids and total cash needed to close.
 - [Free Fair Housing Checker for Real Estate Listings (Word & Phrase Scan)](https://listedandloved.github.io/tools/fair-housing-checker.html): Paste a listing description, caption or ad and instantly flag words and phrases that can cause Fair Housing problems, with explanations and safer alternatives. Free, private, runs in your browser.
 - [Free Home Affordability Calculator: How Much House Can I Afford?](https://listedandloved.github.io/tools/home-affordability-calculator.html): Free home affordability calculator: estimate how much house you can afford from income, monthly debts, down payment, interest rate, taxes and insurance.
