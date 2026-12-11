@@ -81,7 +81,7 @@ function gen(){
   tip:[`Buying in ${a}? One tip most people learn too late: get fully pre-approved before you start touring. ${E.k}\nComment "${k}" for my free buyer checklist.`,
        `Selling soon? The first 10 days on the market matter most. Price it right, prep it well, and launch with great photos. ${E.s}\nDM "${k}" for my seller prep list.`]
  };
- let out=L[t].slice();
+ let out=L[t].map(s=>s.split('\n').map(l=>l.trim()).join('\n'));
  if(tone==='lux') out=out.map(s=>s.replace(/Comment "([^"]+)"/,'Private showings available. Message "$1"').replace(/!/g,'.'));
  if(tone==='short') out=out.map(s=>s.split('\n').filter(Boolean).slice(0,2).join('\n'));
  const tags=['#'+a.replace(/[^A-Za-z]/g,'')+'RealEstate','#'+a.replace(/[^A-Za-z]/g,'')+'Homes','#realtor','#justlisted','#homesforsale'];
