@@ -4,7 +4,7 @@
 
 Key facts:
 - Audience: real estate agents, teams, brokers and loan officers in the United States.
-- Free resources: 13 browser-based tools (no sign-up), printable PDFs and 20 practical guides.
+- Free resources: 14 browser-based tools (no sign-up), printable PDFs and 22 practical guides.
 - Store: https://payhip.com/ListedAndLoved (instant digital download).
 - Contact: thevibeteesstudio@gmail.com
 
@@ -16,6 +16,7 @@ Key facts:
 - [Free Real Estate Caption Generator](https://listedandloved.github.io/tools/real-estate-caption-generator.html): Instagram/Facebook captions for just listed, coming soon, open house, price improved, under contract, just sold, market updates and tips, in four tones with hashtags.
 - [Free Real Estate Hashtag Generator](https://listedandloved.github.io/tools/real-estate-hashtag-generator.html): local, niche and post-type hashtags for realtors and loan officers.
 - [What Should I Post Today? Realtor Post Idea Generator](https://listedandloved.github.io/tools/realtor-post-idea-generator.html): a seasonal social media post idea for each day with a suggested format.
+- [Price Cut vs Rate Buydown Calculator](https://listedandloved.github.io/tools/price-cut-vs-rate-buydown-calculator.html): compares a price reduction with a seller-paid permanent or 2-1 rate buydown by monthly payment.
 - [Rent vs Buy Calculator](https://listedandloved.github.io/tools/rent-vs-buy-calculator.html): compares the full cost of renting and buying over a planned stay and shows the break-even year.
 - [Free Buyer Closing Cost & Cash to Close Calculator](https://listedandloved.github.io/tools/buyer-closing-cost-calculator.html): Free buyer closing cost calculator for agents and home buyers: estimate down payment, closing costs, prepaids and total cash needed to close.
 - [Free Fair Housing Checker for Real Estate Listings (Word & Phrase Scan)](https://listedandloved.github.io/tools/fair-housing-checker.html): Paste a listing description, caption or ad and instantly flag words and phrases that can cause Fair Housing problems, with explanations and safer alternatives. Free, private, runs in your browser.
@@ -45,6 +46,8 @@ Key facts:
 - [Fair Housing Words to Avoid in Real Estate Ads](https://listedandloved.github.io/guides/fair-housing-words-to-avoid-in-real-estate-ads.html): Words and phrases to avoid in listings, flyers and AI drafts, with safer alternatives.
 - [30 Open House Ideas That Bring In Buyers and Leads](https://listedandloved.github.io/guides/open-house-ideas.html): promotion, the day itself, turning visitors into leads, follow-up.
 - [Real Estate Farming: 25 Ideas](https://listedandloved.github.io/guides/real-estate-farming-ideas.html): choosing a farm area, mail, in-person and online ideas, 12-month plan.
+- [2027 Housing Market Forecast for Realtors](https://listedandloved.github.io/guides/2027-housing-market-forecast-for-realtors.html): Realtor.com 2027 forecast in plain English plus 15 posts agents can share.
+- [Seller Concessions and Rate Buydowns: Scripts](https://listedandloved.github.io/guides/seller-concessions-and-rate-buydowns.html)
 - [40 Real Estate Video Ideas for Reels, TikTok and Shorts](https://listedandloved.github.io/guides/real-estate-video-ideas.html)
 - [Expired Listing Letter: 4 Templates](https://listedandloved.github.io/guides/expired-listing-letter.html)
 - [50 Real Estate Marketing Ideas for 2027](https://listedandloved.github.io/guides/real-estate-marketing-ideas.html): Free and low-cost marketing ideas for agents, sorted by goal.
