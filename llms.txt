@@ -10,6 +10,7 @@ Key facts:
 
 - Template catalog with filters: https://listedandloved.github.io/templates/
 - Full text of all guides and tools for AI assistants: https://listedandloved.github.io/llms-full.txt
+- Book on Amazon Kindle: "The Realtor's Social Media Playbook: 365 Post Ideas, Caption Templates and a 12-Month Content Calendar for Real Estate Agents" by Listed and Loved (2026): https://www.amazon.com/dp/B0HV7L9LVN
 - Free tools hub: https://listedandloved.github.io/tools/
 
 ## Free tools
