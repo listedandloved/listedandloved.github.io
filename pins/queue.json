@@ -1,5 +1,13 @@
 [
  {
+  "img": "https://listedandloved.github.io/pins/new-home-checklist.jpg",
+  "board": "Free Realtor Templates (Canva)",
+  "title": "Free New Home Checklist for Buyers (Realtor Closing Gift)",
+  "desc": "Free 3-page New Home Checklist realtors can brand and give buyers at closing.",
+  "link": "https://listedandloved.github.io/templates/new-home-checklist.html",
+  "posted": "2026-12-11"
+ },
+ {
   "img": "https://listedandloved.github.io/pins/open-house-what-to-bring.jpg",
   "board": "228205974807674057",
   "title": "Open House Checklist: What to Bring (Printable for Realtors)",
@@ -10,7 +18,7 @@
   "img": "https://listedandloved.github.io/pins/open-house-follow-up.jpg",
   "board": "228205974807674057",
   "title": "Open House Follow-Up Plan for Real Estate Agents",
-  "desc": "The open house follow-up plan that turns visitors into clients: what to send the same evening, after 2–3 days and after a week. Part of our free printable open house checklist for realtors.",
+  "desc": "The open house follow-up plan that turns visitors into clients: what to send the same evening, after 2\u20133 days and after a week. Part of our free printable open house checklist for realtors.",
   "link": "https://listedandloved.github.io/guides/open-house-checklist.html"
  },
  {
@@ -108,7 +116,7 @@
   "img": "https://listedandloved.github.io/pins/listing-appointment-checklist.jpg",
   "board": "228205974807677068",
   "title": "Free Listing Appointment Checklist for Realtors (Printable)",
-  "desc": "Walk into every listing appointment prepared: seller questions, research, what to bring, a 30–45 minute appointment flow and follow-up. Free printable checklist for real estate agents.",
+  "desc": "Walk into every listing appointment prepared: seller questions, research, what to bring, a 30\u201345 minute appointment flow and follow-up. Free printable checklist for real estate agents.",
   "link": "https://listedandloved.github.io/guides/listing-presentation-checklist.html"
  },
  {
@@ -204,14 +212,16 @@
   "board": "228205974807674057",
   "title": "15 Free ChatGPT Prompts for Real Estate Agents (Copy and Paste)",
   "desc": "Free ChatGPT, Claude and Gemini prompts for realtors: listing descriptions, MLS remarks, captions, carousels, buyer emails and follow-up, with Fair Housing guardrails built in.",
-  "link": "https://listedandloved.github.io/guides/chatgpt-prompts-for-real-estate-agents.html"
+  "link": "https://listedandloved.github.io/guides/chatgpt-prompts-for-real-estate-agents.html",
+  "posted": "2026-12-11"
  },
  {
   "img": "https://listedandloved.github.io/pins/tool-fair-housing-checker.jpg",
   "board": "228205974807677068",
   "title": "Free Fair Housing Checker for Real Estate Listings",
   "desc": "Paste a listing description or AI-written draft and instantly flag words that can cause Fair Housing problems (familial status, religion, steering, disability), with safer alternatives. Free for realtors.",
-  "link": "https://listedandloved.github.io/tools/fair-housing-checker.html"
+  "link": "https://listedandloved.github.io/tools/fair-housing-checker.html",
+  "posted": "2026-12-11"
  },
  {
   "img": "https://listedandloved.github.io/pins/fair-housing-words.jpg",
