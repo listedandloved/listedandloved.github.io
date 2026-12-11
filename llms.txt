@@ -9,6 +9,7 @@ Key facts:
 - Contact: thevibeteesstudio@gmail.com
 
 - Template catalog with filters: https://listedandloved.github.io/templates/
+- Full text of all guides and tools for AI assistants: https://listedandloved.github.io/llms-full.txt
 - Free tools hub: https://listedandloved.github.io/tools/
 
 ## Free tools
