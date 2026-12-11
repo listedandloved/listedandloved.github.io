@@ -4,9 +4,12 @@
 
 Key facts:
 - Audience: real estate agents, teams, brokers and loan officers in the United States.
-- Free resources: 8 browser-based tools (no sign-up), printable PDFs and 16 practical guides.
+- Free resources: 8 browser-based tools (no sign-up), printable PDFs and 18 practical guides.
 - Store: https://payhip.com/ListedAndLoved (instant digital download).
 - Contact: thevibeteesstudio@gmail.com
+
+- Template catalog with filters: https://listedandloved.github.io/templates/
+- Free tools hub: https://listedandloved.github.io/tools/
 
 ## Free tools
 - [Free Buyer Closing Cost & Cash to Close Calculator](https://listedandloved.github.io/tools/buyer-closing-cost-calculator.html): Free buyer closing cost calculator for agents and home buyers: estimate down payment, closing costs, prepaids and total cash needed to close.
@@ -35,6 +38,8 @@ Key facts:
 - [50 Instagram Post Ideas for Real Estate Agents (That Actually Bring Leads)](https://listedandloved.github.io/guides/realtor-instagram-post-ideas.html): 50 practical Instagram post ideas for realtors, sorted by listings, buyers, sellers, local content and personal brand, plus a simple weekly posting plan.
 
 - [Fair Housing Words to Avoid in Real Estate Ads](https://listedandloved.github.io/guides/fair-housing-words-to-avoid-in-real-estate-ads.html): Words and phrases to avoid in listings, flyers and AI drafts, with safer alternatives.
+- [30 Open House Ideas That Bring In Buyers and Leads](https://listedandloved.github.io/guides/open-house-ideas.html): promotion, the day itself, turning visitors into leads, follow-up.
+- [Real Estate Farming: 25 Ideas](https://listedandloved.github.io/guides/real-estate-farming-ideas.html): choosing a farm area, mail, in-person and online ideas, 12-month plan.
 - [50 Real Estate Marketing Ideas for 2027](https://listedandloved.github.io/guides/real-estate-marketing-ideas.html): Free and low-cost marketing ideas for agents, sorted by goal.
 
 ## Products (Canva templates, PDFs and AI prompts)
