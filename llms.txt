@@ -4,7 +4,7 @@
 
 Key facts:
 - Audience: real estate agents, teams, brokers and loan officers in the United States.
-- Free resources: 11 browser-based tools (no sign-up), printable PDFs and 18 practical guides.
+- Free resources: 12 browser-based tools (no sign-up), printable PDFs and 18 practical guides.
 - Store: https://payhip.com/ListedAndLoved (instant digital download).
 - Contact: thevibeteesstudio@gmail.com
 
@@ -12,6 +12,7 @@ Key facts:
 - Free tools hub: https://listedandloved.github.io/tools/
 
 ## Free tools
+- [Realtor Wrapped 2026 Generator](https://listedandloved.github.io/tools/realtor-wrapped-generator.html): free year-in-review story graphic (1080x1920) for real estate agents.
 - [Free Real Estate Caption Generator](https://listedandloved.github.io/tools/real-estate-caption-generator.html): Instagram/Facebook captions for just listed, coming soon, open house, price improved, under contract, just sold, market updates and tips, in four tones with hashtags.
 - [Free Real Estate Hashtag Generator](https://listedandloved.github.io/tools/real-estate-hashtag-generator.html): local, niche and post-type hashtags for realtors and loan officers.
 - [What Should I Post Today? Realtor Post Idea Generator](https://listedandloved.github.io/tools/realtor-post-idea-generator.html): a seasonal social media post idea for each day with a suggested format.
