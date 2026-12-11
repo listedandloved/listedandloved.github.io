@@ -37,7 +37,7 @@ const now=new Date(),mo=now.getMonth(),day=Math.floor((now-new Date(now.getFullY
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let pool=IDEAS[mo].concat(ANY),i=day%pool.length;
 function show(){const x=pool[i%pool.length];document.getElementById('m').textContent=(i===day%pool.length?"Today's idea · ":"Idea · ")+MN[mo];
-document.getElementById('t').textContent=x[0];document.getElementById('d').textContent=x[1];document.getElementById('fmt').textContent=FMT[(i+day)%FMT.length]}
+document.getElementById('t').textContent=x[0];document.getElementById('d').textContent=x[1];document.getElementById('fmt').textContent=/carousel|reel|video|tour|stor(y|ies)|series|slides?|photo/i.test(x[0]+' '+x[1])?'':FMT[(i+day)%FMT.length]}
 document.getElementById('again').addEventListener('click',()=>{i++;show()});show();</script>
 </body>
 </html>
